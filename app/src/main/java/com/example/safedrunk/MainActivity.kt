@@ -17,10 +17,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.safedrunk.model.EmergencyNumber
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
 import com.example.safedrunk.view.ActiveLockScreen
 import com.example.safedrunk.view.LockScreen
 import com.example.safedrunk.view.UnlockScreen
+import com.example.safedrunk.view.openDialer
 import com.example.safedrunk.viewmodel.LockViewModel
 import com.example.safedrunk.viewmodel.UnlockViewModel
 
@@ -74,7 +76,9 @@ class MainActivity : ComponentActivity() {
                         BackHandler(enabled = true) { }   // "atrás" no hace nada
                         ActiveLockScreen(
                             remainingText = uiState.remainingText,
-                            onActivateClick = { screen = Screen.Unlock }
+                            onActivateClick = { screen = Screen.Unlock },
+                            onCallContact = {context.openDialer(uiState.contact.phone)},
+                            onEmergencyClick = {context.openDialer(EmergencyNumber.NUMBER)}
                         )
                     }
 

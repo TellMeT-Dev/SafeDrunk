@@ -1,12 +1,14 @@
 package com.example.safedrunk.viewmodel
 
 import com.example.safedrunk.model.LockDuration
+import com.example.safedrunk.model.TrustedContact
 
 data class LockUiState(
     val selectedDuration: LockDuration = LockDuration.H_1,
     val isLockActive: Boolean = false,
     val remainingMillis: Long = 0L,
-    val isBlockerEnabled: Boolean = false
+    val isBlockerEnabled: Boolean = false,
+    val contact: TrustedContact = TrustedContact.DEFAULT
 ) {
     val remainingText: String
         get() {
