@@ -1,5 +1,6 @@
 package com.example.safedrunk.view
 
+import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
 import androidx.compose.foundation.clickable
+import com.example.safedrunk.model.TrustedContact
 
 private val restrictedApps = listOf(
     "Instagram", "TikTok", "Twitter", "YouTube",
@@ -36,8 +38,11 @@ private val restrictedApps = listOf(
 @Composable
 fun ActiveLockScreen(
     remainingText: String = "29:58",
+    contact: String = TrustedContact.DEFAULT.name,
+    onEmergencyClick: () -> Unit ={},
+    onCallContact: () -> Unit ={},
     onActivateClick: () -> Unit = {},
-                     modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -92,7 +97,7 @@ fun ActiveLockScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Se enviará a María García",
+                text = "Se enviará a $contact",
                 color = Color.White.copy(alpha = 0.5f),
                 fontSize = 13.sp
             )
@@ -147,6 +152,7 @@ fun ActiveLockScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .clip(RoundedCornerShape(16.dp))
+                    .clickable(onClick = onEmergencyClick)
                     .background(Color(0xFFFF5B5B).copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -164,11 +170,12 @@ fun ActiveLockScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(Color.White.copy(alpha = 0.08f))
+                    .clickable(onClick = onCallContact),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Llamar a María García",
+                    text = "Llamar a $contact",
                     color = Color.White,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold
