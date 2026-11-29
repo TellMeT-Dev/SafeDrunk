@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.telecom.TelecomManager
 import android.view.inputmethod.InputMethodManager
+import android.net.Uri
 
 object AllowedApps {
 
@@ -15,6 +16,12 @@ object AllowedApps {
         val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         context.packageManager
             .resolveActivity(homeIntent, PackageManager.MATCH_DEFAULT_ONLY)
+            ?.activityInfo?.packageName
+            ?.let { allowed += it }
+
+        val dialIntent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", "123", null))
+        context.packageManager
+            .resolveActivity(dialIntent, PackageManager.MATCH_DEFAULT_ONLY)
             ?.activityInfo?.packageName
             ?.let { allowed += it }
 
@@ -29,3 +36,4 @@ object AllowedApps {
         return allowed
     }
 }
+
