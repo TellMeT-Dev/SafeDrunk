@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.example.safedrunk.model.LockDuration
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
 import androidx.compose.foundation.clickable
+import com.example.safedrunk.model.TrustedContact
 
 @Composable
 fun LockScreen(
@@ -37,6 +38,7 @@ fun LockScreen(
     isBlockerEnabled: Boolean = true,
     onOpenAccessibilitySettings: () -> Unit = {},
     onActivateClick: () -> Unit = {},
+    contact: TrustedContact = TrustedContact.DEFAULT,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -205,13 +207,13 @@ fun LockScreen(
 
             Spacer(Modifier.height(24.dp))
             Text(
-                text = "Ubicación compartida con María García",
+                text = "Ubicación compartida con ${contact.name}",
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 13.sp
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Contacto de confianza · +34 612 345 678",
+                text = "Contacto de confianza · ${contact.phone}",
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 13.sp
             )
