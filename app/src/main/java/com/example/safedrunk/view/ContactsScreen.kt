@@ -1,5 +1,6 @@
 package com.example.safedrunk.view
 
+import android.provider.Contacts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
+import com.example.safedrunk.model.TrustedContact
 
 private data class TrustedContact(
     val name: String,
@@ -42,7 +44,11 @@ private val sampleContacts = listOf(
 )
 
 @Composable
-fun ContactsScreen(modifier: Modifier = Modifier) {
+fun ContactsScreen(
+    contacts: List<TrustedContact> = TrustedContact.SAMPLES,
+    selected: TrustedContact = TrustedContact.DEFAULT,
+    onContactSelected: (TrustedContact) -> Unit = {},
+    modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -80,7 +86,7 @@ fun ContactsScreen(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "María García",
+                text = selected.name,
                 color = Color.White,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
@@ -102,7 +108,8 @@ fun ContactsScreen(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(14.dp))
 
-            sampleContacts.forEach { contact ->
+            contacts.forEach { contact ->
+                val isSelectd = contact.phone == selected.phone
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -112,7 +119,7 @@ fun ContactsScreen(modifier: Modifier = Modifier) {
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = contact.name,
-                            color = if (contact.selected) Color(0xFF00AEFF) else Color.White,
+                            color = if (isSelectd) Color(0xFF00AEFF) else Color.White,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -127,8 +134,8 @@ fun ContactsScreen(modifier: Modifier = Modifier) {
                         )
                     }
                     Text(
-                        text = if (contact.selected) "Actual" else "Cambiar",
-                        color = if (contact.selected) Color(0xFF00AEFF) else Color.White.copy(alpha = 0.4f),
+                        text = if (isSelectd) "Actual" else "Cambiar",
+                        color = if (isSelectd) Color(0xFF00AEFF) else Color.White.copy(alpha = 0.4f),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
