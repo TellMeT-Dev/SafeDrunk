@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.example.safedrunk.model.LockDuration
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
 import com.example.safedrunk.model.TrustedContact
 
 @Composable
@@ -39,6 +40,7 @@ fun LockScreen(
     onOpenAccessibilitySettings: () -> Unit = {},
     onActivateClick: () -> Unit = {},
     contact: TrustedContact = TrustedContact.DEFAULT,
+    onChangeContact: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -218,7 +220,15 @@ fun LockScreen(
                 fontSize = 13.sp
             )
 
+            Spacer(Modifier.height(10.dp))
+            Text(text="cambiar contacto",
+                color = Color(0xFF00AEFF),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier= Modifier.clickable(onClick = onChangeContact))
+
             Spacer(Modifier.height(24.dp))
+
         }
     }
 }
