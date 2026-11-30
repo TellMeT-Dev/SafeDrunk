@@ -1,6 +1,7 @@
 package com.example.safedrunk.view
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,24 +27,27 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
+import com.example.safedrunk.viewmodel.PositionRow
 
-private data class PositionSample(
-    val number: Int,
-    val coordinates: String,
-    val time: String
-)
-
-private val samplePositions = listOf(
-    PositionSample(1, "19.4326, -99.1332", "14:30"),
-    PositionSample(2, "19.4331, -99.1327", "14:35"),
-    PositionSample(3, "19.4339, -99.1318", "14:40"),
-    PositionSample(4, "19.4345, -99.1309", "14:45"),
-    PositionSample(5, "19.4352, -99.1301", "14:50"),
-    PositionSample(6, "19.4358, -99.1294", "14:55")
+private val previewPositions = listOf(
+    PositionRow(1, "19.4326, -99.1332", "14:30"),
+    PositionRow(2, "19.4331, -99.1327", "14:35"),
+    PositionRow(3, "19.4339, -99.1318", "14:40"),
+    PositionRow(4, "19.4345, -99.1309", "14:45"),
+    PositionRow(5, "19.4352, -99.1301", "14:50"),
+    PositionRow(6, "19.4358, -99.1294", "14:55")
 )
 
 @Composable
-fun MapScreen(modifier: Modifier = Modifier) {
+fun MapScreen(
+    periodText: String = "Hoy, 14:30 - 14:55",
+    distanceText: String = "2.4 km",
+    durationText: String = "25 min",
+    pointCount: Int = previewPositions.size,
+    positions: List<PositionRow> = previewPositions,
+    onLoadSampleClick: () -> Unit = {},
+    modifier: Modifier = Modifier
+) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -66,7 +70,7 @@ fun MapScreen(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Hoy, 14:30 - 14:55",
+                text = periodText,
                 color = Color.White.copy(alpha = 0.5f),
                 fontSize = 14.sp
             )
@@ -76,8 +80,7 @@ fun MapScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(190.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFF080B12)),
+                    .clip(RoundedCornerShape(16.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -90,9 +93,9 @@ fun MapScreen(modifier: Modifier = Modifier) {
             Spacer(Modifier.height(20.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                 listOf(
-                    "2.4 km" to "Distancia",
-                    "25 min" to "Duración",
-                    "6" to "Puntos"
+                    distanceText to "Distancia",
+                    durationText to "Duración",
+                    pointCount.toString() to "Puntos"
                 ).forEach { (value, label) ->
                     Column {
                         Text(
@@ -120,28 +123,45 @@ fun MapScreen(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(14.dp))
 
-            samplePositions.forEach { sample ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            if (positions.isEmpty()) {
+                Text(
+                    text = "Todavía no hay posiciones enviadas. Aparecerán aquí durante el próximo bloqueo.",
+                    color = Color.White.copy(alpha = 0.5f),
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp
+                )
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    text = "Recorrido de ejemplo",
+                    color = Color(0xFF00AEFF),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.clickable(onClick = onLoadSampleClick)
+                )
+            } else {
+                positions.forEach { position ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "Posición ${position.number}",
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = position.time,
+                            color = Color.White.copy(alpha = 0.5f),
+                            fontSize = 12.sp
+                        )
+                    }
+                    Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "Posición ${sample.number}",
-                        color = Color.White,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = sample.time,
+                        text = "${position.coordinates} · enviada",
                         color = Color.White.copy(alpha = 0.5f),
                         fontSize = 12.sp
                     )
+                    Spacer(Modifier.height(14.dp))
                 }
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = "${sample.coordinates} · enviado",
-                    color = Color.White.copy(alpha = 0.5f),
-                    fontSize = 12.sp
-                )
-                Spacer(Modifier.height(14.dp))
             }
 
             Spacer(Modifier.height(10.dp))
