@@ -22,13 +22,15 @@ import com.example.safedrunk.ui.theme.SafeDrunkTheme
 import com.example.safedrunk.view.ActiveLockScreen
 import com.example.safedrunk.view.ContactsScreen
 import com.example.safedrunk.view.LockScreen
+import com.example.safedrunk.view.MapScreen
 import com.example.safedrunk.view.UnlockScreen
 import com.example.safedrunk.view.openDialer
 import com.example.safedrunk.viewmodel.contactsViewModel
 import com.example.safedrunk.viewmodel.LockViewModel
+import com.example.safedrunk.viewmodel.MapViewModel
 import com.example.safedrunk.viewmodel.UnlockViewModel
 
-enum class Screen { LOCK, Active_L, Unlock, Contacts }
+enum class Screen { LOCK, Active_L, Unlock, Contacts, Map }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,9 +42,11 @@ class MainActivity : ComponentActivity() {
                 val lockViewModel: LockViewModel = viewModel()
                 val unlockViewModel: UnlockViewModel = viewModel()
                 val contactsViewModel: contactsViewModel = viewModel()
+                val mapViewModel: MapViewModel = viewModel()
                 val uiState by lockViewModel.uiState.collectAsStateWithLifecycle()
                 val unlockState by unlockViewModel.uiState.collectAsStateWithLifecycle()
                 val contactsState by contactsViewModel.uiState.collectAsStateWithLifecycle()
+                val mapState by mapViewModel.uiState.collectAsStateWithLifecycle()
                 var screen by rememberSaveable { mutableStateOf(Screen.LOCK) }
 
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -57,7 +61,8 @@ class MainActivity : ComponentActivity() {
                 }
 
                 LaunchedEffect(uiState.isLockActive) {
-                    if (uiState.isLockActive && (screen == Screen.LOCK || screen == Screen.Contacts)) {
+                    val configScreens = screen == Screen.LOCK || screen == Screen.Contacts || screen == Screen.Map
+                    if (uiState.isLockActive && configScreens) {
                         screen = Screen.Active_L
                     } else if (!uiState.isLockActive && (screen == Screen.Active_L || screen == Screen.Unlock)) {
                         screen = Screen.LOCK
@@ -74,11 +79,12 @@ class MainActivity : ComponentActivity() {
                         },
                         contact = uiState.contact,
                         onChangeContact = { screen = Screen.Contacts },
+                        onViewRouteClick = { screen = Screen.Map },
                         onActivateClick = lockViewModel::activateLock
                     )
 
                     Screen.Active_L -> {
-                        BackHandler(enabled = true) { }
+                        BackHandler(enabled = true) { }   // "atrás" no hace nada
                         ActiveLockScreen(
                             remainingText = uiState.remainingText,
                             contact = uiState.contact.name,
@@ -106,6 +112,18 @@ class MainActivity : ComponentActivity() {
                             contacts = contactsState.contacts,
                             selected = contactsState.selected,
                             onContactSelected = contactsViewModel::selectContact
+                        )
+                    }
+
+                    Screen.Map -> {
+                        BackHandler(enabled = true) { screen = Screen.LOCK }
+                        MapScreen(
+                            periodText = mapState.periodText,
+                            distanceText = mapState.distanceText,
+                            durationText = mapState.durationText,
+                            pointCount = mapState.pointCount,
+                            positions = mapState.positions,
+                            onLoadSampleClick = mapViewModel::loadSampleRoute
                         )
                     }
                 }
