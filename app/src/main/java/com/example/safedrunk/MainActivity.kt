@@ -20,13 +20,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.safedrunk.model.EmergencyNumber
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
 import com.example.safedrunk.view.ActiveLockScreen
+import com.example.safedrunk.view.ContactsScreen
 import com.example.safedrunk.view.LockScreen
 import com.example.safedrunk.view.UnlockScreen
 import com.example.safedrunk.view.openDialer
+import com.example.safedrunk.viewmodel.contactsViewModel
 import com.example.safedrunk.viewmodel.LockViewModel
 import com.example.safedrunk.viewmodel.UnlockViewModel
 
-enum class Screen { LOCK, Active_L, Unlock }
+enum class Screen { LOCK, Active_L, Unlock, Contacts }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,8 +39,10 @@ class MainActivity : ComponentActivity() {
                 val context = LocalContext.current
                 val lockViewModel: LockViewModel = viewModel()
                 val unlockViewModel: UnlockViewModel = viewModel()
+                val contactsViewModel: contactsViewModel = viewModel()
                 val uiState by lockViewModel.uiState.collectAsStateWithLifecycle()
                 val unlockState by unlockViewModel.uiState.collectAsStateWithLifecycle()
+                val contactsState by contactsViewModel.uiState.collectAsStateWithLifecycle()
                 var screen by rememberSaveable { mutableStateOf(Screen.LOCK) }
 
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -52,11 +56,10 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-
                 LaunchedEffect(uiState.isLockActive) {
-                    if (uiState.isLockActive && screen == Screen.LOCK) {
+                    if (uiState.isLockActive && (screen == Screen.LOCK || screen == Screen.Contacts)) {
                         screen = Screen.Active_L
-                    } else if (!uiState.isLockActive && screen != Screen.LOCK) {
+                    } else if (!uiState.isLockActive && (screen == Screen.Active_L || screen == Screen.Unlock)) {
                         screen = Screen.LOCK
                     }
                 }
@@ -69,16 +72,19 @@ class MainActivity : ComponentActivity() {
                         onOpenAccessibilitySettings = {
                             context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                         },
+                        contact = uiState.contact,
+                        onChangeContact = { screen = Screen.Contacts },
                         onActivateClick = lockViewModel::activateLock
                     )
 
                     Screen.Active_L -> {
-                        BackHandler(enabled = true) { }   // "atrás" no hace nada
+                        BackHandler(enabled = true) { }
                         ActiveLockScreen(
                             remainingText = uiState.remainingText,
-                            onActivateClick = { screen = Screen.Unlock },
-                            onCallContact = {context.openDialer(uiState.contact.phone)},
-                            onEmergencyClick = {context.openDialer(EmergencyNumber.NUMBER)}
+                            contact = uiState.contact.name,
+                            onEmergencyClick = { context.openDialer(EmergencyNumber.NUMBER) },
+                            onCallContact = { context.openDialer(uiState.contact.phone) },
+                            onActivateClick = { screen = Screen.Unlock }
                         )
                     }
 
@@ -91,6 +97,15 @@ class MainActivity : ComponentActivity() {
                             onDigitClick = unlockViewModel::onDigit,
                             onDeleteClick = unlockViewModel::onDelete,
                             onConfirmClick = unlockViewModel::onConfirm
+                        )
+                    }
+
+                    Screen.Contacts -> {
+                        BackHandler(enabled = true) { screen = Screen.LOCK }
+                        ContactsScreen(
+                            contacts = contactsState.contacts,
+                            selected = contactsState.selected,
+                            onContactSelected = contactsViewModel::selectContact
                         )
                     }
                 }
