@@ -1,5 +1,6 @@
 package com.example.safedrunk.view
 
+import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +42,7 @@ fun LockScreen(
     onActivateClick: () -> Unit = {},
     contact: TrustedContact = TrustedContact.DEFAULT,
     onChangeContact: () -> Unit = {},
+    onViewRouteClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -226,6 +228,13 @@ fun LockScreen(
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier= Modifier.clickable(onClick = onChangeContact))
+
+            Spacer(Modifier.height(8.dp))
+            Text(text = "ver ultimo recorrido",
+                color = Color(0xFF00AEFF),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clickable(onClick = onViewRouteClick))
 
             Spacer(Modifier.height(24.dp))
 
