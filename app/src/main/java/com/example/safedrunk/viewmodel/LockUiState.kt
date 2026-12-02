@@ -8,7 +8,7 @@ data class LockUiState(
     val isLockActive: Boolean = false,
     val remainingMillis: Long = 0L,
     val isBlockerEnabled: Boolean = false,
-    val contact: TrustedContact = TrustedContact.DEFAULT
+    val contact: TrustedContact? = null
 ) {
     val remainingText: String
         get() {

@@ -1,6 +1,5 @@
 package com.example.safedrunk.view
 
-import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,7 +39,7 @@ fun LockScreen(
     isBlockerEnabled: Boolean = true,
     onOpenAccessibilitySettings: () -> Unit = {},
     onActivateClick: () -> Unit = {},
-    contact: TrustedContact = TrustedContact.DEFAULT,
+    contact: TrustedContact? = null,
     onChangeContact: () -> Unit = {},
     onViewRouteClick: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -136,28 +135,6 @@ fun LockScreen(
                 fontSize = 12.sp
             )
 
-            Spacer(Modifier.height(18.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "Patrón",
-                    color = Color.White,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f)
-                )
-                Text(
-                    text = "Elegir",
-                    color = Color.White.copy(alpha = 0.4f),
-                    fontSize = 11.sp
-                )
-            }
-            Spacer(Modifier.height(2.dp))
-            Text(
-                text = "Dibuja tu patrón de seguridad",
-                color = Color.White.copy(alpha = 0.5f),
-                fontSize = 12.sp
-            )
-
             Spacer(Modifier.height(28.dp))
             if (!isBlockerEnabled) {
                 Column(
@@ -210,19 +187,27 @@ fun LockScreen(
             }
 
             Spacer(Modifier.height(24.dp))
-            Text(
-                text = "Ubicación compartida con ${contact.name}",
-                color = Color.White.copy(alpha = 0.6f),
-                fontSize = 13.sp
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = "Contacto de confianza · ${contact.phone}",
-                color = Color.White.copy(alpha = 0.6f),
-                fontSize = 13.sp
-            )
-
-            Spacer(Modifier.height(10.dp))
+            if (contact != null) {
+                Text(
+                    text = "Ubicación compartida con ${contact.name}",
+                    color = Color.White.copy(alpha = 0.6f),
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "Contacto de confianza · ${contact.phone}",
+                    color = Color.White.copy(alpha = 0.6f),
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.height(10.dp))
+            } else {
+                Text(
+                    text = "Sin contacto de confianza",
+                    color = Color.White.copy(alpha = 0.4f),
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.height(10.dp))
+            }
             Text(text="cambiar contacto",
                 color = Color(0xFF00AEFF),
                 fontSize = 13.sp,

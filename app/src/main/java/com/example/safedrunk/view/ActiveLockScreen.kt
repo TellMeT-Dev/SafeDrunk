@@ -1,7 +1,7 @@
 package com.example.safedrunk.view
 
-import android.R
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,8 +27,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.safedrunk.ui.theme.SafeDrunkTheme
-import androidx.compose.foundation.clickable
-import com.example.safedrunk.model.TrustedContact
 
 private val restrictedApps = listOf(
     "Instagram", "TikTok", "Twitter", "YouTube",
@@ -38,7 +36,7 @@ private val restrictedApps = listOf(
 @Composable
 fun ActiveLockScreen(
     remainingText: String = "29:58",
-    contact: String = TrustedContact.DEFAULT.name,
+    contact: String = "",
     onEmergencyClick: () -> Unit ={},
     onCallContact: () -> Unit ={},
     onActivateClick: () -> Unit = {},

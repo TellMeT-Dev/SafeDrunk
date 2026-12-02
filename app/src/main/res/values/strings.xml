@@ -1,4 +1,56 @@
 <resources>
     <string name="app_name">SafeDrunk</string>
     <string name="accessibility_service_description">SafeDrunk usa este servicio solo para detectar qué aplicación está abierta y bloquearla mientras el bloqueo esté activo. No lee ni guarda el contenido de tus pantallas.</string>
+
+    <!-- Login -->
+    <string name="login_title">Bienvenido</string>
+    <string name="login_subtitle">Inicia sesión para continuar</string>
+    <string name="login_email_label">Correo electrónico</string>
+    <string name="login_password_label">Contraseña</string>
+    <string name="login_button">INICIAR SESIÓN</string>
+    <string name="login_loading">Iniciando sesión…</string>
+
+    <!-- Errores de autenticación -->
+    <string name="error_auth">Error al iniciar sesión. Comprueba tus credenciales.</string>
+    <string name="error_empty_credentials">Introduce tu correo y contraseña.</string>
+
+    <!-- SMS -->
+    <string name="sms_drunk_mode_activated">%1$s ha activado Drunk Mode a las %2$s. Estará en modo seguro por un tiempo.</string>
+    <string name="sms_default_user">Un usuario de SafeDrunk</string>
+
+    <!-- Contactos -->
+    <string name="contacts_title">Contactos</string>
+    <string name="contacts_subtitle">Selecciona el contacto de confianza</string>
+    <string name="contacts_current_label">CONTACTO ACTUAL</string>
+    <string name="contacts_current_description">Recibirá tu ubicación durante el bloqueo</string>
+    <string name="contacts_all_label">TODOS LOS CONTACTOS</string>
+    <string name="contacts_add_button">+ Añadir contacto</string>
+    <string name="contacts_current_tag">Actual</string>
+    <string name="contacts_change_tag">Cambiar</string>
+    <string name="contacts_none">Sin contacto seleccionado</string>
+    <string name="contacts_empty">Todavía no hay contactos. Pulsa "+ Añadir contacto" para añadir uno.</string>
+
+    <!-- Formulario nuevo contacto -->
+    <string name="add_contact_title">Nuevo contacto</string>
+    <string name="add_contact_subtitle">Añade a alguien de confianza</string>
+    <string name="add_contact_name_label">Nombre</string>
+    <string name="add_contact_phone_label">Teléfono</string>
+    <string name="add_contact_save_button">GUARDAR CONTACTO</string>
+
+    <!-- Pantalla del mapa -->
+    <string name="map_title">Recorrido</string>
+    <string name="map_stat_distance">Distancia</string>
+    <string name="map_stat_duration">Duración</string>
+    <string name="map_stat_points">Puntos</string>
+    <string name="map_positions_title">REGISTRO DE POSICIONES</string>
+    <string name="map_empty">Todavía no hay posiciones registradas. Aparecerán aquí durante el próximo bloqueo.</string>
+    <string name="map_load_sample">Recorrido de ejemplo</string>
+    <string name="map_placeholder">Sin recorrido registrado</string>
+    <string name="map_position_number">Posición %1$d</string>
+    <string name="map_position_coordinates">%1$s · enviada</string>
+
+    <!-- Servicio de seguimiento de ubicación -->
+    <string name="location_channel_name">Seguimiento de ubicación</string>
+    <string name="location_notification_title">SafeDrunk está registrando tu ubicación</string>
+    <string name="location_notification_text">Seguimiento activo durante el bloqueo. Puedes detenerlo desactivando el bloqueo.</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.example.safedrunk.viewmodel
 
 import com.example.safedrunk.model.Route
+import com.google.android.gms.maps.model.LatLng
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -11,6 +12,12 @@ data class PositionRow(
     val number: Int,
     val coordinates: String,
     val time: String
+)
+
+data class MapPoint(
+    val number: Int,
+    val position: LatLng,
+    val timeText: String
 )
 
 data class mapUiState (val route: Route = Route()){
@@ -49,6 +56,21 @@ data class mapUiState (val route: Route = Route()){
                 )
             }
         }
+
+    val mapPoints: List<MapPoint>
+        get() {
+            val hours = SimpleDateFormat("HH:mm", Locale.getDefault())
+            return route.points.mapIndexed { index, point ->
+                MapPoint(
+                    number = index + 1,
+                    position = LatLng(point.latitude, point.longitude),
+                    timeText = hours.format(Date(point.timeMillis))
+                )
+            }
+        }
+
+    val center: LatLng?
+        get() = mapPoints.firstOrNull()?.position
 
     private fun isToday(timeMillis: Long): Boolean {
         val a = Calendar.getInstance().apply { timeInMillis = timeMillis }

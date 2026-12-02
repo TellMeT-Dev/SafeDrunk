@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "588415776082",
+    "project_id": "safedrunk-5e7b4",
+    "storage_bucket": "safedrunk-5e7b4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:588415776082:android:6f6bd083e416158159768b",
+        "android_client_info": {
+          "package_name": "com.example.safedrunk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbh0RfNjnyhxH5RaS_SotckH0hLOGKv80"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
